@@ -1,49 +1,44 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Header";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import Footer from "@/components/Footer";
+import ScrollManager from "@/components/ScrollManager";
+import Home from "@/pages/Home";
+import NotFound from "@/pages/NotFound";
 
-import Index from "./pages/Index.tsx";
-import Contact from "./pages/Contact.tsx";
-import NewPage from "./pages/NewPage.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import ScrollToTop from "./ScrollToTop";
-
-// ✅ USE SAME BACKGROUND AS HOME PAGE
-import bg from "@/assets/background_page.png";
-
-const queryClient = new QueryClient();
+const About = lazy(() => import("@/pages/About"));
+const Contact = lazy(() => import("@/pages/Contact"));
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-
-      <BrowserRouter>
-        {/* ✅ GLOBAL BACKGROUND WRAPPER */}
-        <div
-          className="min-h-screen bg-repeat"
-          style={{
-            backgroundImage: `url(${bg})`,
-            backgroundSize: "700px auto",
-          }}
-        >
-          <Header />
-          <ScrollToTop />
-
+  <MotionConfig reducedMotion="user">
+    <BrowserRouter>
+      <ScrollManager />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
+      >
+        Skip to content
+      </a>
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main id="main" className="flex-1">
+          <Suspense fallback={<div className="min-h-[60vh]" />}>
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/new" element={<Navigate to="/about" replace />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/new" element={<NewPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </div>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+      <Toaster position="bottom-right" richColors />
+    </BrowserRouter>
+  </MotionConfig>
 );
 
 export default App;

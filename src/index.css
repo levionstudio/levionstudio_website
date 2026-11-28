@@ -1,167 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Slackey&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom font fallback (safe to keep) */
-@font-face {
-  font-family: 'Satoshi';
-  src: url('https://cdn.fontshare.com/wf/KCNMTBWPH5TFDNQK2G25QFYHCLQ66KXM/CNMKYR2TM5CLXKQIPRAU6QSQNE5IOAT3/OMMQNUBNXHTCDJDTP6V5E44QLAZ3VZZN.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-  font-style: normal;
-}
-
-/* =========================
-   BASE DESIGN SYSTEM
-========================= */
+/*
+  Levion Studio tokens (shadcn/ui convention: HSL channels, consumed as hsl(var(--x))).
+  ink #121212 · paper #FFFFFF · mist #F4F4F1 · line #E4E3DE · gold #FEC107 (brand) · gold-deep #E0A800
+*/
 @layer base {
   :root {
-    /* =========================
-       CORE (Project A priority)
-    ========================= */
-    --background: 40 33% 96%;
-    --foreground: 0 0% 0%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
-
+    --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover-foreground: 0 0% 7%;
 
     --primary: 45 99% 51%;
-    --primary-foreground: 0 0% 0%;
+    --primary-foreground: 0 0% 7%;
+    --gold-deep: 45 100% 44%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary: 60 9% 95%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 60 9% 95%;
+    --muted-foreground: 60 3% 34%;
+    --accent: 60 9% 95%;
+    --accent-foreground: 0 0% 7%;
 
-    --muted: 40 20% 90%;
-    --muted-foreground: 0 0% 40%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --accent: 45 99% 51%;
-    --accent-foreground: 0 0% 0%;
+    --border: 48 9% 88%;
+    --input: 48 9% 84%;
+    --ring: 0 0% 7%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 45 99% 51%;
-
-    --radius: 0.5rem;
-
-    /* =========================
-       🔥 ADDED FROM PROJECT B
-    ========================= */
-    --testimonial-yellow: 48 96% 53%;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-
-    /* =========================
-       🔥 IMPACT (Project A)
-    ========================= */
-    --impact-yellow: 45 96% 53%;
-    --impact-dark: 220 20% 10%;
-    --impact-body: 220 15% 25%;
-    --impact-divider: 220 10% 70%;
-
-    /* =========================
-       🔥 WINNING FORMULA (Project A)
-    ========================= */
-    --winning-yellow: 45 100% 50%;
-    --winning-black: 0 0% 7%;
-    --winning-cream: 40 33% 96%;
-
-    /* =========================
-       FONTS
-    ========================= */
-    --font-slackey: 'Slackey', cursive;
-    --font-satoshi: 'Satoshi', sans-serif;
-
-    --font-display: 'Slackey', cursive;
-    --font-body: 'Satoshi', sans-serif;
+    --radius: 0.75rem;
   }
 
-  /* =========================
-     DARK MODE (from Project B)
-  ========================= */
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  /* =========================
-     BASE STYLES
-  ========================= */
   * {
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
+    @apply bg-background font-body text-foreground antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
 
-/* =========================
-   🔥 MARQUEE ANIMATION
-========================= */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
+@layer utilities {
+  /* Faint engineering grid, faded out toward the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
   }
-  100% {
-    transform: translateX(-50%);
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 20%, transparent 100%);
   }
-}
-
-.marquee-track {
-  animation: marquee-scroll 20s linear infinite;
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
 }
